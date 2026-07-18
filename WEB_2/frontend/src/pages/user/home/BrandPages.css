@@ -1,0 +1,622 @@
+.brand-page {
+  background: #0a0a0a;
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+.brand-hero {
+  align-items: flex-end;
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  min-height: 420px;
+  position: relative;
+  width: 100%;
+}
+
+.brand-hero::before {
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.86), rgba(0, 0, 0, 0.42)),
+    linear-gradient(0deg, #0a0a0a 0%, rgba(10, 10, 10, 0) 46%);
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.brand-hero-content {
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 72px 24px 92px;
+  position: relative;
+  width: 100%;
+}
+
+.brand-hero-content span,
+.brand-kicker {
+  color: #ff6b00;
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.brand-hero-content h1 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(2.6rem, 7vw, 5.6rem);
+  font-weight: 900;
+  line-height: 0.96;
+  margin: 0;
+  max-width: 760px;
+  text-transform: uppercase;
+}
+
+.brand-hero-content p {
+  color: #d1d5db;
+  font-size: 1.05rem;
+  line-height: 1.68;
+  margin: 18px 0 0;
+  max-width: 680px;
+}
+
+.brand-primary-btn {
+  align-items: center;
+  background: #ff6b00;
+  border: 0;
+  border-radius: 8px;
+  color: #111;
+  display: inline-flex;
+  font-weight: 900;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 13px 18px;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.brand-primary-btn:hover {
+  background: #ff7f22;
+  color: #111;
+  transform: translateY(-2px);
+}
+
+.brand-section {
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 72px 24px;
+}
+
+.section-heading-left {
+  align-items: flex-end;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.section-heading-left h2,
+.brand-story h2,
+.brand-values h2,
+.brand-timeline h2,
+.faq-column h2,
+.support-cta-panel h2 {
+  color: #fff;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  line-height: 1;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.section-heading-left a {
+  color: #ff6b00;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.brand-story {
+  align-items: center;
+  display: grid;
+  gap: 34px;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+}
+
+.story-image {
+  border-radius: 8px;
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.story-image img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.story-content p,
+.story-content blockquote,
+.support-cta-panel p,
+.faq-list p {
+  color: #a3a3a3;
+  line-height: 1.72;
+}
+
+.story-content blockquote {
+  border-left: 4px solid #ff6b00;
+  color: #fff;
+  font-size: 1.12rem;
+  font-weight: 800;
+  margin: 22px 0;
+  padding-left: 18px;
+}
+
+.brand-values {
+  max-width: 1168px;
+}
+
+.value-grid,
+.support-channels,
+.article-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.value-grid article,
+.value-grid > div,
+.support-channels article,
+.support-channels > div,
+.article-card,
+.support-cta-panel,
+.faq-list button,
+.premium-voucher {
+  background: #151515;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+}
+
+.value-grid article,
+.value-grid > div,
+.support-channels article,
+.support-channels > div {
+  padding: 22px;
+}
+
+.value-grid i,
+.support-channels i {
+  color: #ff6b00;
+  font-size: 1.7rem;
+  margin-bottom: 16px;
+}
+
+.value-grid h3,
+.support-channels h3 {
+  color: #fff;
+  font-size: 1.08rem;
+  font-weight: 900;
+  margin: 0 0 8px;
+}
+
+.value-grid p,
+.support-channels p {
+  color: #9ca3af;
+  line-height: 1.58;
+  margin: 0;
+}
+
+.support-channels b {
+  color: #ff6b00;
+  display: block;
+  margin-top: 12px;
+}
+
+.brand-timeline .timeline {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 26px;
+}
+
+.timeline div {
+  background: #101010;
+  border: 1px solid #292929;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.timeline strong {
+  color: #ff6b00;
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.timeline span {
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.content-search {
+  align-items: center;
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 16px 240px;
+  padding: 0 12px;
+}
+
+.content-search input {
+  background: transparent;
+  border: 0;
+  color: #fff;
+  height: 44px;
+  outline: none;
+}
+
+.featured-article {
+  background: #151515;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  display: grid;
+  gap: 26px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.featured-article img,
+.article-card img {
+  object-fit: cover;
+  width: 100%;
+}
+
+.featured-article img {
+  height: 100%;
+  min-height: 320px;
+}
+
+.featured-article > div {
+  padding: 30px 30px 30px 0;
+}
+
+.featured-article span,
+.article-card small {
+  color: #ff6b00;
+  display: block;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.featured-article h2,
+.article-card h3 {
+  color: #fff;
+  font-weight: 900;
+  line-height: 1.18;
+  margin: 0 0 12px;
+}
+
+.featured-article p,
+.article-card p {
+  color: #9ca3af;
+  line-height: 1.62;
+}
+
+.featured-article a,
+.article-card a,
+.article-readmore {
+  color: #ff6b00;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.article-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.article-card {
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  overflow: hidden;
+  text-decoration: none;
+  transition: 0.24s ease;
+}
+
+.article-card:hover {
+  border-color: rgba(255, 107, 0, 0.7);
+  transform: translateY(-4px);
+}
+
+.article-card img {
+  aspect-ratio: 16 / 10;
+  display: block;
+  flex-shrink: 0;
+  height: 220px;
+}
+
+.article-card > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px;
+}
+
+.article-card p {
+  display: -webkit-box;
+  margin-bottom: 18px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.article-readmore {
+  margin-top: auto;
+}
+
+.content-empty {
+  align-items: center;
+  border: 1px dashed #333;
+  border-radius: 8px;
+  color: #aaa;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+  min-height: 260px;
+  padding: 28px;
+  text-align: center;
+}
+
+.content-empty i {
+  color: #ff6b00;
+  font-size: 2rem;
+}
+
+.support-channels {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.support-content {
+  align-items: start;
+  display: grid;
+  gap: 22px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.faq-list button {
+  align-items: start;
+  color: #fff;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  padding: 18px;
+  text-align: left;
+}
+
+.faq-list button.open {
+  border-color: rgba(255, 107, 0, 0.75);
+}
+
+.faq-list b {
+  display: block;
+}
+
+.faq-list p {
+  margin: 10px 0 0;
+}
+
+.support-cta-panel {
+  padding: 24px;
+  position: sticky;
+  top: 96px;
+}
+
+.support-cta-panel button {
+  background: #ff6b00;
+  border: 0;
+  border-radius: 8px;
+  color: #111;
+  font-weight: 900;
+  margin-top: 16px;
+  padding: 12px 16px;
+}
+
+.voucher-hero {
+  background-color: #050505;
+  min-height: 500px;
+}
+
+.voucher-section {
+  padding-top: 64px;
+}
+
+.voucher-toolbar {
+  align-items: center;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.voucher-toolbar > span {
+  color: #a3a3a3;
+  font-weight: 800;
+}
+
+.voucher-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.voucher-tabs button {
+  background: transparent;
+  border: 1px solid #ff6b00;
+  border-radius: 8px;
+  color: #ff6b00;
+  font-weight: 900;
+  min-height: 42px;
+  padding: 10px 16px;
+}
+
+.voucher-tabs button.active {
+  background: #ff6b00;
+  color: #111;
+}
+
+.full-width-page-banner {
+  height: min(420px, 45vw);
+  min-height: 220px;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.full-width-page-banner img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.premium-voucher-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.premium-voucher {
+  align-items: center;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 96px 1fr auto;
+  overflow: hidden;
+  padding: 18px;
+}
+
+.voucher-value {
+  align-items: center;
+  background: #ff6b00;
+  border-radius: 8px;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  height: 86px;
+  justify-content: center;
+}
+
+.voucher-value strong {
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.voucher-info h3 {
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 900;
+  margin: 6px 0;
+}
+
+.voucher-info p,
+.voucher-info small {
+  color: #9ca3af;
+  display: block;
+  margin: 0;
+}
+
+.voucher-code {
+  color: #ff6b00;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.premium-voucher button {
+  background: #ff6b00;
+  border: 0;
+  border-radius: 8px;
+  color: #111;
+  font-weight: 900;
+  padding: 10px 14px;
+}
+
+.premium-voucher button:disabled {
+  background: #333;
+  color: #aaa;
+}
+
+@media (max-width: 991px) {
+  .brand-story,
+  .featured-article,
+  .support-content {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-article > div {
+    padding: 0 22px 24px;
+  }
+
+  .value-grid,
+  .brand-timeline .timeline,
+  .article-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .support-cta-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 767px) {
+  .brand-section {
+    padding: 44px 16px;
+  }
+
+  .brand-hero-content {
+    padding: 58px 16px 72px;
+  }
+
+  .section-heading-left {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .voucher-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .voucher-tabs,
+  .voucher-tabs button {
+    width: 100%;
+  }
+
+  .content-search {
+    grid-template-columns: 16px 1fr;
+    width: 100%;
+  }
+
+  .value-grid,
+  .brand-timeline .timeline,
+  .article-grid,
+  .support-channels,
+  .premium-voucher {
+    grid-template-columns: 1fr;
+  }
+}

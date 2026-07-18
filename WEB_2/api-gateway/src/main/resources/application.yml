@@ -1,0 +1,204 @@
+server:
+  port: 8900
+
+spring:
+  application:
+    name: api-gateway
+  codec:
+    max-in-memory-size: 50MB
+  webflux:
+    multipart:
+      max-in-memory-size: 50MB
+      max-disk-usage-per-part: 50MB
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+      routes:
+        - id: user-service-auth
+          uri: lb://user-service
+          predicates:
+            - Path=/api/accounts/api/auth/**, /api/accounts/registration
+          filters:
+            - StripPrefix=2
+
+        - id: user-service-admin-users
+          uri: lb://user-service
+          predicates:
+            - Path=/api/accounts/users
+            - Method=GET,POST
+          filters:
+            - StripPrefix=2
+            - name: JwtAuthenticationFilter
+              args:
+                requiredRoles: SUPER_ADMIN, ADMIN, STAFF
+
+        - id: user-service-admin-user-role
+          uri: lb://user-service
+          predicates:
+            - Path=/api/accounts/users/{id}/role
+            - Method=PUT
+          filters:
+            - StripPrefix=2
+            - name: JwtAuthenticationFilter
+              args:
+                requiredRoles: SUPER_ADMIN, ADMIN, STAFF
+
+        - id: user-service-admin-user-delete
+          uri: lb://user-service
+          predicates:
+            - Path=/api/accounts/users/{id}
+            - Method=DELETE
+          filters:
+            - StripPrefix=2
+            - name: JwtAuthenticationFilter
+              args:
+                requiredRoles: SUPER_ADMIN, ADMIN, STAFF
+
+        - id: user-service-protected
+          uri: lb://user-service
+          predicates:
+            - Path=/api/accounts/users/**, /api/accounts/api/notifications/**
+          filters:
+            - StripPrefix=2
+            - name: JwtAuthenticationFilter
+              args:
+                requiredRoles: USER, ADMIN, SUPER_ADMIN, STAFF, CUSTOMER_CARE, ORDER_STAFF, CONTENT_STAFF
+
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/accounts/**
+          filters:
+            - StripPrefix=2
+            - name: JwtAuthenticationFilter
+              args:
+                requiredRoles: USER, ADMIN, SUPER_ADMIN, STAFF, CUSTOMER_CARE, ORDER_STAFF, CONTENT_STAFF
+
+        # 1. Các API Quản trị sản phẩm và danh mục (Chỉ ADMIN truy cập)
+        - id: product-catalog-admin
+          uri: lb://product-catalog-service
+          predicates:
+            - Path=/api/catalog/admin/**
+          filters:
+            - StripPrefix=2
+            - name: JwtAuthenticationFilter
+              args:
+                requiredRoles: SUPER_ADMIN, ADMIN, STAFF, CONTENT_STAFF
+
+        # 2. Các API xem sản phẩm / menu công khai (Public)
+        - id: product-catalog-service
+          uri: lb://product-catalog-service
+          predicates:
+            - Path=/api/catalog/**
+          filters:
+            - StripPrefix=2
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 10
+                redis-rate-limiter.burstCapacity: 20
+                key-resolver: "#{@ipKeyResolver}"
+
+        # 3. Các API thống kê báo cáo đặt hàng (Chỉ ADMIN truy cập)
+        - id: order-service-customer-care-support
+          uri: lb://order-service
+          predicates:
+            - Path=/api/shop/admin/support, /api/shop/admin/support/**
+          filters:
+            - StripPrefix=2
+            - name: JwtAuthenticationFilter
+              args:
+                requiredRoles: SUPER_ADMIN, ADMIN, CUSTOMER_CARE
+
+        - id: order-service-admin
+          uri: lb://order-service
+          predicates:
+            - Path=/api/shop/admin/**, /api/shop/order/dashboard
+          filters:
+            - StripPrefix=2
+            - name: JwtAuthenticationFilter
+              args:
+                requiredRoles: SUPER_ADMIN, ADMIN, STAFF, ORDER_STAFF, CONTENT_STAFF
+
+        # 4. Các API đặt hàng / checkout (Cần tài khoản USER hoặc ADMIN)
+        - id: order-service-user
+          uri: lb://order-service
+          predicates:
+            - Path=/api/shop/orders/checkout, /api/shop/order/**
+          filters:
+            - StripPrefix=2
+            - name: JwtAuthenticationFilter
+              args:
+                requiredRoles: USER, ADMIN, SUPER_ADMIN, STAFF, ORDER_STAFF
+
+        # 5. Các API giỏ hàng và dữ liệu khác (Public hoặc phân quyền tùy ý)
+        - id: order-service-public
+          uri: lb://order-service
+          predicates:
+            - Path=/api/shop/**
+          filters:
+            - StripPrefix=2
+
+        - id: product-recommendation-service
+          uri: lb://product-recommendation-service
+          predicates:
+            - Path=/api/review/**
+          filters:
+            - StripPrefix=2
+
+        - id: payment-service
+          uri: lb://payment-service
+          predicates:
+            - Path=/api/payments/**
+          filters:
+            - StripPrefix=2
+
+jwt:
+  secret: 9a4f2c8d3b7a1e5f8g9h0i1j2k3l4m5n6o7p8q9r0s1t2u3v4w5x6y7z8a9b0c1d
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 5s
+        failureRateThreshold: 50
+        eventConsumerBufferSize: 10
+    instances:
+      catalogServiceCircuitBreaker:
+        baseConfig: default
+      userServiceCircuitBreaker:
+        baseConfig: default
+      orderServiceCircuitBreaker:
+        baseConfig: default

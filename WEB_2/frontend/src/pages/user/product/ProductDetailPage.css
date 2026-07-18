@@ -1,0 +1,494 @@
+/* ========================================================
+   SPORTZONE - Product Detail Page (Shopee Style)
+   ======================================================== */
+
+.product-detail-shell {
+  background-color: #1a1a1a;
+  border-radius: 4px;
+}
+
+.product-back-button {
+  background: transparent;
+  color: #fff;
+  border: none;
+  font-size: 1rem;
+  padding: 0;
+  margin-bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s;
+}
+.product-back-button:hover {
+  color: #FF6B00;
+  transform: translateX(-4px);
+}
+
+/* 1. PRODUCT GALLERY (IMAGE) */
+.product-gallery {
+  padding: 15px;
+  background-color: #1a1a1a;
+  border-right: 1px solid #2a2a2a;
+}
+.image-wrapper {
+  width: 100%;
+  padding-bottom: 100%; /* Aspect Ratio 1:1 */
+  position: relative;
+  background-color: #000;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.product-main-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Prevents layout stretching */
+}
+
+/* 2. PRODUCT DETAIL CONTENT */
+.product-detail-content {
+  padding: 20px 30px;
+  background-color: #1a1a1a;
+  color: #fff;
+}
+
+.product-title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  word-wrap: break-word;
+}
+
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+  font-size: 1rem;
+}
+.product-rating .stars span {
+  color: #FFD700;
+  letter-spacing: 2px;
+}
+.product-rating .divider {
+  width: 1px;
+  height: 14px;
+  background-color: #a8a8a8;
+}
+.product-rating .sold-count {
+  color: #bbb;
+}
+
+/* 3. PRICE BOX */
+.shopee-price-box {
+  background-color: #222;
+  padding: 15px 20px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 25px;
+  border-radius: 2px;
+}
+.original-price {
+  font-size: 1rem;
+  color: #929292;
+  text-decoration: line-through;
+  margin-bottom: 4px;
+}
+.current-price {
+  font-size: 1.8rem;
+  color: #FF6B00;
+  font-weight: 500;
+  line-height: 1;
+}
+.discount-badge {
+  background-color: #FF6B00;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 4px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  margin-left: 5px;
+}
+
+/* 4. ATTRIBUTES (Variations, Quantity, Shipping) */
+.product-attributes {
+  margin-bottom: 25px;
+}
+.attribute-row {
+  display: flex;
+  margin-bottom: 15px;
+  align-items: flex-start;
+}
+.attr-label {
+  color: #757575;
+  width: 110px;
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  margin-top: 5px;
+}
+.attr-value {
+  flex-grow: 1;
+  font-size: 0.875rem;
+  color: #fff;
+}
+
+/* Voucher Styles */
+.shopee-mini-voucher {
+  background-color: rgba(255, 107, 0, 0.1);
+  border: 1px dashed #FF6B00;
+  color: #FF6B00;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 2px;
+  cursor: help;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Variant Buttons */
+.size-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.shopee-variant-btn {
+  background: #1a1a1a;
+  border: 1px solid #444;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+  min-width: 80px;
+  text-align: center;
+  transition: 0.2s;
+}
+.shopee-variant-btn:hover:not(.out-of-stock) {
+  border-color: #FF6B00;
+  color: #FF6B00;
+}
+.shopee-variant-btn.active {
+  border-color: #FF6B00;
+  color: #FF6B00;
+}
+.shopee-variant-btn.out-of-stock {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+.active-tick {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 15px;
+  height: 15px;
+  background-color: #FF6B00;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+/* Quantity Control */
+.shopee-quantity-control {
+  display: flex;
+  align-items: center;
+  border: 1px solid #444;
+  border-radius: 2px;
+  overflow: hidden;
+  width: max-content;
+}
+.shopee-quantity-control button {
+  background: #2a2a2a;
+  border: none;
+  width: 32px;
+  height: 32px;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.shopee-quantity-control button:hover:not(:disabled) {
+  background: #333;
+}
+.shopee-quantity-control button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.shopee-quantity-control input {
+  width: 50px;
+  height: 32px;
+  text-align: center;
+  border: none;
+  border-left: 1px solid #444;
+  border-right: 1px solid #444;
+  background: #1a1a1a;
+  color: #fff;
+}
+.shopee-quantity-control input:focus {
+  outline: none;
+}
+
+/* 5. ACTION BUTTONS */
+.shopee-action-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+.btn-add-to-cart {
+  background: rgba(255, 107, 0, 0.1);
+  border: 1px solid #FF6B00;
+  color: #FF6B00;
+  padding: 0 20px;
+  height: 48px;
+  border-radius: 2px;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  transition: background 0.2s;
+}
+.btn-add-to-cart:hover:not(:disabled) {
+  background: rgba(255, 107, 0, 0.15);
+}
+.btn-buy-now {
+  background: #FF6B00;
+  border: 1px solid #FF6B00;
+  color: #fff;
+  padding: 0 20px;
+  height: 48px;
+  border-radius: 2px;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  transition: opacity 0.2s;
+}
+.btn-buy-now:hover:not(:disabled) {
+  opacity: 0.9;
+}
+.btn-add-to-cart:disabled, .btn-buy-now:disabled {
+  filter: grayscale(1);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 6. DESCRIPTION SECTION */
+.section-title {
+  background: #222;
+  padding: 14px;
+  font-size: 1.125rem;
+  color: #fff;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  border-radius: 2px;
+}
+.product-description {
+  white-space: pre-wrap;
+  color: #ccc;
+  line-height: 1.7;
+  font-size: 0.875rem;
+  padding: 0 14px;
+}
+
+.related-products-section {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  padding: 22px;
+}
+
+.related-products-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.related-products-kicker {
+  color: #FF6B00;
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.related-products-header h2 {
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.related-products-header button {
+  background: transparent;
+  border: 1px solid #444;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 700;
+  padding: 9px 14px;
+  transition: 0.2s;
+}
+
+.related-products-header button:hover {
+  border-color: #FF6B00;
+  color: #FF6B00;
+}
+
+.related-products-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.related-product-card {
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.related-product-card:hover {
+  border-color: #FF6B00;
+  transform: translateY(-3px);
+}
+
+.related-product-image {
+  background: #050505;
+  border: 0;
+  cursor: pointer;
+  display: block;
+  height: 190px;
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+  width: 100%;
+}
+
+.related-product-image span {
+  background: #FF6B00;
+  border-radius: 0 0 0 8px;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 6px 9px;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 2;
+}
+
+.related-product-image img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+  width: 100%;
+}
+
+.related-product-card:hover .related-product-image img {
+  transform: scale(1.06);
+}
+
+.related-product-body {
+  padding: 14px;
+}
+
+.related-product-name {
+  background: transparent;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  display: -webkit-box;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.35;
+  margin: 0 0 8px;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.related-product-name:hover {
+  color: #FF6B00;
+}
+
+.related-product-body p {
+  color: #8d8d8d;
+  display: -webkit-box;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  margin: 0 0 12px;
+  min-height: 38px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.related-product-price-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.related-product-price-row strong {
+  color: #FF6B00;
+  font-size: 1.08rem;
+}
+
+.related-product-price-row del {
+  color: #a8a8a8;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  .shopee-action-buttons {
+    flex-direction: column;
+  }
+  .btn-add-to-cart, .btn-buy-now {
+    width: 100%;
+  }
+  .product-gallery {
+    border-right: none;
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .related-products-section {
+    padding: 16px;
+  }
+  .related-products-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .related-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .related-product-image {
+    height: 160px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1199px) {
+  .related-products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,30 @@
+Ignoring cache get error for products_v3[all]: Could not read JSON:failed to lazily initialize a collection: could not initialize proxy - no Session
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 567] (through reference chain: java.util.ArrayList[0]->com.rainbowforest.productcatalogservice.entity.Product["images"]) 
+Ignoring cache get error for products_v3[all]: Could not read JSON:failed to lazily initialize a collection: could not initialize proxy - no Session
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 567] (through reference chain: java.util.ArrayList[0]->com.rainbowforest.productcatalogservice.entity.Product["images"]) 
+Ignoring cache get error for products_v3[all]: Could not read JSON:failed to lazily initialize a collection: could not initialize proxy - no Session
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 567] (through reference chain: java.util.ArrayList[0]->com.rainbowforest.productcatalogservice.entity.Product["images"]) 
+Ignoring cache get error for products_v3[all]: Could not read JSON:failed to lazily initialize a collection: could not initialize proxy - no Session
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 567] (through reference chain: java.util.ArrayList[0]->com.rainbowforest.productcatalogservice.entity.Product["images"]) 
+Ignoring cache get error for products_v3[all]: Could not read JSON:failed to lazily initialize a collection: could not initialize proxy - no Session
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 567] (through reference chain: java.util.ArrayList[0]->com.rainbowforest.productcatalogservice.entity.Product["images"]) 
+Ignoring cache get error for products_v3[all]: Could not read JSON:failed to lazily initialize a collection: could not initialize proxy - no Session
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 567] (through reference chain: java.util.ArrayList[0]->com.rainbowforest.productcatalogservice.entity.Product["images"]) 
+Ignoring cache get error for products_v3[all]: Could not read JSON:failed to lazily initialize a collection: could not initialize proxy - no Session
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 567] (through reference chain: java.util.ArrayList[0]->com.rainbowforest.productcatalogservice.entity.Product["images"]) 
+Ignoring cache get error for products_v3[all]: Could not read JSON:failed to lazily initialize a collection: could not initialize proxy - no Session
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 567] (through reference chain: java.util.ArrayList[0]->com.rainbowforest.productcatalogservice.entity.Product["images"]) 
+Ignoring cache get error for products_v3[all]: Could not read JSON:failed to lazily initialize a collection: could not initialize proxy - no Session
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 567] (through reference chain: java.util.ArrayList[0]->com.rainbowforest.productcatalogservice.entity.Product["images"]) 
+Ignoring cache get error for products_v3[all]: Could not read JSON:failed to lazily initialize a collection: could not initialize proxy - no Session
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 567] (through reference chain: java.util.ArrayList[0]->com.rainbowforest.productcatalogservice.entity.Product["images"]) 
+Ignoring cache get error for products_v3[all]: Could not read JSON:failed to lazily initialize a collection: could not initialize proxy - no Session
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 567] (through reference chain: java.util.ArrayList[0]->com.rainbowforest.productcatalogservice.entity.Product["images"]) 
+Ignoring cache get error for products_v3[all]: Could not read JSON:failed to lazily initialize a collection: could not initialize proxy - no Session
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 567] (through reference chain: java.util.ArrayList[0]->com.rainbowforest.productcatalogservice.entity.Product["images"]) 
+Ignoring cache get error for products_v3[all]: Could not read JSON:failed to lazily initialize a collection: could not initialize proxy - no Session
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 567] (through reference chain: java.util.ArrayList[0]->com.rainbowforest.productcatalogservice.entity.Product["images"]) 
+Ignoring cache get error for products_v3[all]: Could not read JSON:failed to lazily initialize a collection: could not initialize proxy - no Session
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 567] (through reference chain: java.util.ArrayList[0]->com.rainbowforest.productcatalogservice.entity.Product["images"]) 
+Ignoring cache get error for products_v3[all]: Could not read JSON:failed to lazily initialize a collection: could not initialize proxy - no Session
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 720] (through reference chain: java.util.ArrayList[0]->com.rainbowforest.productcatalogservice.entity.Product["images"]) 

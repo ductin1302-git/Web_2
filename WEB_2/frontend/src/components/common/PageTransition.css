@@ -1,0 +1,46 @@
+/* ══════════════════════════════════════════════
+   PageTransition.css
+   Smooth fade + slide-up transition between pages
+   ══════════════════════════════════════════════ */
+
+.page-transition-wrapper {
+  width: 100%;
+  min-height: 100%;
+}
+
+/* ── ENTER (new page coming in) ── */
+.page-transition-wrapper.page-enter {
+  animation: page-slide-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── EXIT (old page going out) ── */
+.page-transition-wrapper.page-exit {
+  animation: page-slide-out 0.26s cubic-bezier(0.4, 0, 1, 1) both;
+  pointer-events: none;
+}
+
+@keyframes page-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes page-slide-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+    filter: blur(2px);
+  }
+}

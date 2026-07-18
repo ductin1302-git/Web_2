@@ -1,0 +1,272 @@
+x-java-env: &java-env
+  JAVA_TOOL_OPTIONS: "-Xms64m -Xmx256m -XX:+UseSerialGC -Djava.security.egd=file:/dev/./urandom"
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: ecom-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: Web2
+    ports:
+      - "55432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d Web2"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: always
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: ecom-redis
+    ports:
+      - "6379:6379"
+    restart: always
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: ecom-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+    restart: always
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: ecom-kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,PLAINTEXT_INTERNAL://kafka:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT_INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    restart: always
+
+  eureka-server:
+    build:
+      context: ./eureka-server
+    image: web2/eureka-server:latest
+    container_name: ecom-eureka-server
+    ports:
+      - "8761:8761"
+    environment:
+      <<: *java-env
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_HOSTNAME: eureka-server
+    restart: always
+
+  user-service:
+    build:
+      context: ./user-service
+    image: web2/user-service:latest
+    container_name: ecom-user-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      eureka-server:
+        condition: service_started
+    ports:
+      - "8811:8811"
+    environment:
+      <<: *java-env
+      USER_DB_URL: jdbc:postgresql://postgres:5432/Web2
+      USER_DB_USERNAME: postgres
+      USER_DB_PASSWORD: 123456
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_HOSTNAME: user-service
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    restart: always
+
+  product-catalog-service:
+    build:
+      context: ./product-catalog-service
+    image: web2/product-catalog-service:latest
+    container_name: ecom-product-catalog-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      redis:
+        condition: service_started
+      eureka-server:
+        condition: service_started
+    ports:
+      - "8810:8810"
+    environment:
+      <<: *java-env
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/Web2
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: 123456
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_HOSTNAME: product-catalog-service
+    restart: always
+
+  product-recommendation-service:
+    build:
+      context: ./product-recommendation-service
+    image: web2/product-recommendation-service:latest
+    container_name: ecom-product-recommendation-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    ports:
+      - "8812:8812"
+    environment:
+      <<: *java-env
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/Web2
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: 123456
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_HOSTNAME: product-recommendation-service
+    restart: always
+
+  order-service:
+    build:
+      context: ./order-service
+    image: web2/order-service:latest
+    container_name: ecom-order-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      redis:
+        condition: service_started
+      eureka-server:
+        condition: service_started
+    ports:
+      - "8813:8813"
+    volumes:
+      - ./order-service/uploads:/app/uploads
+    environment:
+      <<: *java-env
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/Web2
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: 123456
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_HOSTNAME: order-service
+    restart: always
+
+  payment-service:
+    build:
+      context: ./payment-service
+    image: web2/payment-service:latest
+    container_name: ecom-payment-service
+    depends_on:
+      kafka:
+        condition: service_started
+      eureka-server:
+        condition: service_started
+    ports:
+      - "8814:8814"
+    environment:
+      <<: *java-env
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_HOSTNAME: payment-service
+      ORDER_SERVICE_BASE_URL: http://order-service:8813
+      MOMO_REDIRECT_URL: http://localhost:8900/api/payments/momo/return
+      MOMO_IPN_URL: http://localhost:8900/api/payments/momo/ipn
+    restart: always
+
+  notification-service:
+    build:
+      context: ./notification-service
+    image: web2/notification-service:latest
+    container_name: ecom-notification-service
+    depends_on:
+      kafka:
+        condition: service_started
+      eureka-server:
+        condition: service_started
+    ports:
+      - "8815:8815"
+    environment:
+      <<: *java-env
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_HOSTNAME: notification-service
+    restart: always
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+    image: web2/api-gateway:latest
+    container_name: ecom-api-gateway
+    depends_on:
+      redis:
+        condition: service_started
+      eureka-server:
+        condition: service_started
+      user-service:
+        condition: service_started
+      product-catalog-service:
+        condition: service_started
+      order-service:
+        condition: service_started
+      payment-service:
+        condition: service_started
+    ports:
+      - "8900:8900"
+    environment:
+      <<: *java-env
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+    image: web2/frontend:latest
+    container_name: ecom-frontend
+    depends_on:
+      - api-gateway
+    ports:
+      - "5173:80"
+    restart: always
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: ecom-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    restart: always
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: ecom-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - prometheus
+    restart: always
+
+volumes:
+  postgres_data:

@@ -1,0 +1,104 @@
+.fullscreen-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: overlayFadeIn 0.4s ease-out forwards;
+}
+
+.loader-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+  animation: brandSlideUp 0.6s ease-out forwards;
+}
+
+.loader-logo-box {
+  width: 50px;
+  height: 50px;
+  background: #FF6B00;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(255, 107, 0, 0.4);
+  position: relative;
+}
+
+.loader-logo-box i {
+  color: #fff;
+  font-size: 1.5rem;
+  animation: iconPulse 2s infinite ease-in-out;
+}
+
+/* The spinning ring around the logo */
+.loader-logo-box::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  border-top-color: #FF6B00;
+  border-right-color: #FF6B00;
+  animation: spinRing 1s linear infinite;
+}
+
+.loader-brand-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.loader-brand-text span {
+  color: #FF6B00;
+}
+
+.loader-message {
+  color: #e0e0e0;
+  font-size: 1.1rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  animation: textPulse 2s infinite ease-in-out, messageFade 0.8s ease-out forwards;
+}
+
+/* Animations */
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes brandSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes messageFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spinRing {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes iconPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes textPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
